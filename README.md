@@ -1,70 +1,79 @@
-# Getting Started with Create React App
+# Well Mart — Full-Stack E-Commerce
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React (JS) + Flask + MySQL.
 
-## Available Scripts
+## Folder structure
 
-In the project directory, you can run:
+```
+wellmart/
+├── backend/
+│   ├── app.py
+│   ├── routes.py
+│   ├── models.py
+│   ├── config.py
+│   ├── schema.sql
+│   └── requirements.txt
+└── frontend/
+    ├── package.json
+    ├── public/index.html
+    └── src/
+        ├── index.js
+        ├── App.js
+        ├── components/ (Navbar, Footer, ProductCard)
+        ├── pages/ (Home, Products, ProductDetails, Cart, Checkout, Login, Signup, Wishlist, AdminDashboard)
+        ├── services/ (api.js, AuthContext.js, CartContext.js)
+        └── styles/index.css
+```
 
-### `npm start`
+## Setup
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### 1. Database (MySQL)
+```bash
+mysql -u root -p < backend/schema.sql
+```
+Or simply create a database named `wellmart` — Flask-SQLAlchemy creates the tables automatically on first run and seeds sample data.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### 2. Backend
+```bash
+cd backend
+python -m venv venv
+# Windows: venv\Scripts\activate    Mac/Linux: source venv/bin/activate
+pip install -r requirements.txt
 
-### `npm test`
+# set env vars (or edit config.py)
+# Windows PowerShell:
+$env:MYSQL_USER="root"; $env:MYSQL_PASSWORD="yourpass"; $env:MYSQL_DB="wellmart"
+# Mac/Linux:
+export MYSQL_USER=root MYSQL_PASSWORD=yourpass MYSQL_DB=wellmart
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+python app.py
+```
+Backend runs on http://localhost:5000
 
-### `npm run build`
+Default admin: `admin@wellmart.com` / `admin123`
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 3. Frontend
+```bash
+cd frontend
+npm install
+npm start
+```
+Frontend runs on http://localhost:3000
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Running in VS Code
+1. Open the `wellmart` folder in VS Code.
+2. Open two integrated terminals (Terminal → New Terminal, then split).
+3. In one terminal: run the backend steps above.
+4. In the other: run the frontend steps above.
+5. Visit http://localhost:3000 in your browser.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## API Endpoints
+- `POST /api/auth/signup` `/login`
+- `GET /api/products?q=&category=&featured=`
+- `GET /api/products/:id`
+- `POST/PUT/DELETE /api/products` (admin)
+- `GET /api/categories`
+- `GET/POST /api/cart`, `PUT/DELETE /api/cart/:id`
+- `GET/POST /api/wishlist`, `DELETE /api/wishlist/:id`
+- `POST/GET /api/orders`
+- `GET /api/admin/stats`, `/admin/orders`
